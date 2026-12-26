@@ -1,0 +1,41 @@
+name: "RemMap IAM Audit"
+description: "Offline multi-cloud IAM least-privilege & blast-radius auditor for AWS, GCP, and Azure RBAC with SARIF output."
+author: "RemMap"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "IAM JSON file or directory to audit"
+    required: false
+    default: "."
+  provider:
+    description: "Cloud provider: auto, aws, gcp, or azure"
+    required: false
+    default: "auto"
+  fail-on:
+    description: "Minimum severity to fail CI: critical, high, medium, low, or none"
+    required: false
+    default: "high"
+  ignore:
+    description: "Comma-separated rule IDs to ignore (optional)"
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional path to write SARIF 2.1.0 report"
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run remmap-iam-audit
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_PROVIDER: ${{ inputs.provider }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_IGNORE: ${{ inputs.ignore }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+      run: bash "${GITHUB_ACTION_PATH}/scripts/action-run.sh"

@@ -1,0 +1,22 @@
+{
+  "bindings": [
+    {
+      "role": "roles/storage.objectViewer",
+      "members": [
+        "allUsers"
+      ]
+    },
+    {
+      "role": "roles/owner",
+      "members": [
+        "user:dev@example.com"
+      ]
+    },
+    {
+      "role": "roles/iam.serviceAccountTokenCreator",
+      "members": [
+        "group:devs@example.com"
+      ]
+    }
+  ]
+}

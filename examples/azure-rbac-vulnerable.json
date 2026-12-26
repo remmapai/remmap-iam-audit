@@ -1,0 +1,13 @@
+{
+  "Name": "Overbroad Custom Admin",
+  "Actions": [
+    "*",
+    "Microsoft.Authorization/roleAssignments/write"
+  ],
+  "DataActions": [
+    "*"
+  ],
+  "AssignableScopes": [
+    "/"
+  ]
+}

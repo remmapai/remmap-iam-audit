@@ -1,0 +1,20 @@
+{
+  "bindings": [
+    {
+      "role": "roles/storage.objectViewer",
+      "members": [
+        "serviceAccount:reader@example-project.iam.gserviceaccount.com"
+      ]
+    },
+    {
+      "role": "roles/iam.securityAdmin",
+      "members": [
+        "group:secops@example.com"
+      ],
+      "condition": {
+        "title": "Time-bound breakglass",
+        "expression": "request.time < timestamp('2026-12-31T00:00:00Z')"
+      }
+    }
+  ]
+}

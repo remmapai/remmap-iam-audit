@@ -1,0 +1,12 @@
+{
+  "Name": "App Storage Reader",
+  "Actions": [
+    "Microsoft.Storage/storageAccounts/read"
+  ],
+  "DataActions": [
+    "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+  ],
+  "AssignableScopes": [
+    "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/app-rg"
+  ]
+}
