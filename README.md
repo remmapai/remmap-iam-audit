@@ -1,3 +1,10 @@
+> **Consolidated into flagship [`remmapai/remmap`](https://github.com/remmapai/remmap) (`v0.10.0+`).**
+>
+> All rules and capabilities from `remmap-iam-audit` (IAM001-IAM022, 22 rules) now live in the unified modular flagship CLI (`pip install remmap` / `uvx remmap`) under `remmap iam <path>` (module: `infra`).
+> This standalone repository is archived for historical reference. Please open issues and pull requests in [`remmapai/remmap`](https://github.com/remmapai/remmap).
+
+---
+
 # remmap-iam-audit
 
 Zero-dependency offline multi-cloud IAM least-privilege and blast-radius auditor for **AWS IAM**, **GCP IAM**, and **Azure RBAC**.
